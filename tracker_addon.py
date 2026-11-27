@@ -526,3 +526,17 @@ def inject_into_site():
 
 if __name__ == "__main__":
     inject_into_site()
+
+
+GC_SNIPPET = '<script data-goatcounter="https://nhmasepticdir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+
+def inject_goatcounter():
+    import glob, os
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+    files = glob.glob(os.path.join(base, "*.html")) + glob.glob(os.path.join(base, "towns", "*.html"))
+    for f in files:
+        h = open(f, encoding="utf-8").read()
+        if "data-goatcounter" not in h and "</body>" in h:
+            h = h.replace("</body>", GC_SNIPPET + "\n</body>", 1)
+            open(f, "w", encoding="utf-8").write(h)
+    print(f"[OK] GoatCounter injected into {len(files)} pages")

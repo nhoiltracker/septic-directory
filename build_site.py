@@ -1140,6 +1140,7 @@ def main():
     build_town_pages(data)
     build_seo_files(data)
     import tracker_addon; tracker_addon.inject_into_site()
+    tracker_addon.inject_goatcounter()
 
 
 if __name__ == "__main__":
